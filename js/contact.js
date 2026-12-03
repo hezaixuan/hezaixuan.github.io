@@ -18,6 +18,13 @@ document.addEventListener('DOMContentLoaded', function() {
         });
     }
 
+    // Flip Card：联系方式 ↔ 发送消息
+    const flipCard = document.getElementById('flip-card');
+    const toForm = document.getElementById('to-form');
+    const toInfo = document.getElementById('to-info');
+    if (flipCard && toForm) toForm.addEventListener('click', function() { flipCard.classList.add('flipped'); });
+    if (flipCard && toInfo) toInfo.addEventListener('click', function() { flipCard.classList.remove('flipped'); });
+
     if (!contactForm) return;
 
     function setStatus(text, color) {

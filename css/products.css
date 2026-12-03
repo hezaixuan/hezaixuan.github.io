@@ -384,6 +384,11 @@ html { scroll-behavior: smooth; }
     gap: 18px;
     padding: 0 20px;
     text-align: center;
+    /* 取景框放大到全屏时，开场文字先淡出，直接衔接首页名字与按钮 */
+    animation: ilCaptionOut .55s ease 1.6s forwards;
+}
+@keyframes ilCaptionOut {
+    to { opacity: 0; transform: translateY(-12px); }
 }
 /* Depth Text：多层挤出字 */
 .intro-loader .il-word {

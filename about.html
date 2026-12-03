@@ -267,5 +267,35 @@
     </footer>
 
     <script src="js/main.js"></script>
+    <script>
+    // 强制以“下载”方式保存 PDF，而不是在浏览器里打开
+    document.querySelectorAll('.cv-btn').forEach(function (btn) {
+        btn.addEventListener('click', function (e) {
+            e.preventDefault();
+            var url = btn.getAttribute('href');
+            var name = btn.getAttribute('download') || '何仔轩简历.pdf';
+            var old = btn.innerHTML;
+            btn.innerHTML = '下载中...';
+            fetch(url).then(function (r) {
+                if (!r.ok) throw new Error('下载失败');
+                return r.blob();
+            }).then(function (blob) {
+                var obj = URL.createObjectURL(blob);
+                var a = document.createElement('a');
+                a.href = obj;
+                a.download = name;
+                document.body.appendChild(a);
+                a.click();
+                a.remove();
+                setTimeout(function () { URL.revokeObjectURL(obj); }, 5000);
+            }).catch(function () {
+                // 兜底：新窗口打开
+                window.open(url, '_blank');
+            }).finally(function () {
+                btn.innerHTML = old;
+            });
+        });
+    });
+    </script>
 </body>
 </html>

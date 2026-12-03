@@ -45,7 +45,10 @@
 
         <section class="contact-section">
             <div class="container">
-                <div class="contact-content">
+                <div class="contact-content contact-flip-wrap">
+                    <div class="flip-card" id="flip-card">
+                        <div class="flip-inner">
+                            <div class="flip-face flip-front">
                     <div class="contact-info">
                         <!-- Reflective Card：电子名片 -->
                         <div class="id-card" id="id-card">
@@ -125,6 +128,9 @@
                         </div>
                     </div>
                     
+                        <button type="button" class="flip-trigger" id="to-form">写消息给我 →</button>
+                            </div><!-- /flip-front -->
+                            <div class="flip-face flip-back">
                     <div class="contact-form">
                         <h2 class="section-title">发送消息</h2>
                         <p class="form-intro">请填写以下表单，我将在收到消息后尽快回复您。</p>
@@ -156,8 +162,12 @@
                             </button>
                             <div id="form-status" style="margin-top:12px;font-size:14px;"></div>
                         </form>
-                    </div>
-                </div>
+                        <button type="button" class="flip-trigger flip-back-btn" id="to-info">← 返回联系方式</button>
+                    </div><!-- /contact-form -->
+                            </div><!-- /flip-back -->
+                        </div><!-- /flip-inner -->
+                    </div><!-- /flip-card -->
+                </div><!-- /contact-content -->
             </div>
         </section>
     </main>

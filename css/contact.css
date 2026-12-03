@@ -1,4 +1,62 @@
 /* 联系页面特定样式 */
+/* Flip Card：正面联系信息，背面发送消息 */
+.contact-content.contact-flip-wrap { display: block; }
+
+.flip-front .id-card { margin: 0 auto 32px; }
+
+.flip-card {
+    max-width: 620px;
+    margin: 0 auto;
+    perspective: 1600px;
+}
+
+.flip-inner {
+    display: grid;
+    transform-style: preserve-3d;
+    transition: transform .75s cubic-bezier(.7,0,.2,1);
+}
+
+.flip-card.flipped .flip-inner { transform: rotateY(180deg); }
+
+.flip-face {
+    grid-area: 1 / 1;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+    background: #fff;
+    border-radius: 20px;
+    padding: 40px;
+    box-shadow: 0 12px 40px rgba(35,40,36,.08);
+}
+
+.flip-back { transform: rotateY(180deg); }
+
+.flip-trigger {
+    display: block;
+    margin: 26px auto 0;
+    padding: 12px 28px;
+    border-radius: 30px;
+    border: none;
+    background: var(--forest-green);
+    color: #fff;
+    font-size: 15px;
+    cursor: pointer;
+    transition: background .25s ease, transform .25s ease;
+}
+
+.flip-trigger:hover { background: var(--sage-green); transform: translateY(-2px); }
+
+.flip-back-btn {
+    background: transparent;
+    color: var(--forest-green);
+    border: 1px solid var(--forest-green);
+}
+
+.flip-back-btn:hover { background: var(--pale-green); }
+
+@media (max-width: 768px) {
+    .flip-face { padding: 26px 20px; }
+}
+
 /* Reflective Card：电子名片 */
 .id-card {
     position: relative;
