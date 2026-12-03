@@ -5,10 +5,27 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>何仔轩作品集</title>
     <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/products.css">
     <link rel="stylesheet" href="css/all.min.css">
     <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700&family=Noto+Serif+SC:wght@400;600;700&display=swap" rel="stylesheet">
+    <!-- ===== 首页 B 状态卡片补充样式 ===== -->
+    <style>
+    /* 统一规则：所有 sh-card 走 products.css 里的默认 filter/width，这里只保证入场可见 */
+    .sh-card.in { opacity: 1 !important; transform: translateZ(0) !important; }
+    .sh-card .sh-img img { display: block; width: 100%; height: 100%; object-fit: cover; }
+    </style>
 </head>
-<body>
+<body class="body-hero">
+
+    <!-- ============ 开场动画 Preloader ============ -->
+    <div class="intro-loader" id="intro-loader">
+        <div class="il-inner">
+            <div class="il-mark">何</div>
+            <div class="il-sub">HE&nbsp;ZAI&nbsp;XUAN</div>
+            <div class="il-bar"></div>
+        </div>
+    </div>
+
     <header class="header">
         <nav class="navbar">
             <div class="nav-logo">
@@ -19,10 +36,10 @@
                     <a href="index.html" class="nav-link active">首页</a>
                 </li>
                 <li class="nav-item">
-                    <a href="portfolio.html" class="nav-link">作品集</a>
+                    <a href="about.html" class="nav-link">关于我</a>
                 </li>
                 <li class="nav-item">
-                    <a href="about.html" class="nav-link">关于我</a>
+                    <a href="contact.html" class="nav-link">联系我</a>
                 </li>
             </ul>
             <div class="hamburger">
@@ -34,104 +51,168 @@
     </header>
 
     <main>
-        <section class="hero">
-            <div class="hero-content">
+        <!-- ===== Hero（全屏森林图 + 动态内容切换）===== -->
+        <section class="hero" id="top">
+            <!-- 状态 A：名字 + 介绍 + CTA 按钮 -->
+            <div class="hero-content" id="hero-content">
                 <h1 class="hero-title">何仔轩</h1>
                 <p class="hero-subtitle">景观设计师 &amp; 城市规划师</p>
                 <p class="hero-desc">专注于创造融合自然与人文的可持续空间</p>
-                <a href="portfolio.html" class="cta-button">查看作品集</a>
+                <a href="javascript:void(0)" class="cta-button" id="cta-btn">
+                    <span>查看作品集</span>
+                    <span class="cta-arrow">→</span>
+                </a>
             </div>
+
+            <!-- 状态 B：SHEIN 风格 6 张竖版大图卡（作品集 3 + 产品 3）-->
+            <div class="hero-works" id="hero-works">
+                <div class="hw-header">
+                    <h2 class="hw-title">设计作品 · 个人产品与实践</h2>
+                    <p class="hw-lead">悬停展开 · 点击进入详情</p>
+                </div>
+                <div class="sh-gallery" id="sh-gallery">
+                    <!-- 作品集 01：国赛入围 -->
+                    <a class="sh-card" href="project1.html">
+                        <div class="sh-img"><img src="images/garden-competition.jpg" alt="花园设计建造大赛"></div>
+                        <div class="sh-mask"></div>
+                        <div class="sh-cap">
+                            <div class="sh-idx">01</div>
+                            <div class="sh-name">全国高校景观设计<br>大赛入围作品</div>
+                            <div class="sh-desc">花园设计建造方向国赛入围作品，独立完成全套方案与建造图纸。</div>
+                            <span class="sh-go">查看 →</span>
+                        </div>
+                    </a>
+                    <!-- 作品集 02：省赛一等奖 -->
+                    <a class="sh-card" href="project2.html">
+                        <div class="sh-img"><img src="images/rural-transformation-project.png" alt="乡村景观改造"></div>
+                        <div class="sh-mask"></div>
+                        <div class="sh-cap">
+                            <div class="sh-idx">02</div>
+                            <div class="sh-name">浙江省乡村景观<br>改造一等奖</div>
+                            <div class="sh-desc">乡村景观改造提升规划省赛一等奖作品，含场地分析、策略与方案表达。</div>
+                            <span class="sh-go">查看 →</span>
+                        </div>
+                    </a>
+                    <!-- 作品集 03：实习渲染 -->
+                    <a class="sh-card" href="project3.html">
+                        <div class="sh-img"><img src="images/lumion效果图渲染.png" alt="实习渲染"></div>
+                        <div class="sh-mask"></div>
+                        <div class="sh-cap">
+                            <div class="sh-idx">03</div>
+                            <div class="sh-name">浙江大学规划院<br>实习渲染成果</div>
+                            <div class="sh-desc">实习期间独立完成的多个景观节点建模与 Lumion 效果图渲染。</div>
+                            <span class="sh-go">查看 →</span>
+                        </div>
+                    </a>
+                    <!-- 04 个人产品与实践：三款独立产品合并入口，点击直达拼豆匠详情 -->
+                    <a class="sh-card" href="product-pindou.html">
+                        <div class="sh-img"><svg viewBox="0 0 200 280" width="100%" height="100%" preserveAspectRatio="xMidYMid slice" role="img" aria-label="个人产品与实践：拼豆匠、All Blue、豆拼拼">
+                            <defs>
+                                <linearGradient id="ppbg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#2c313c"/><stop offset="100%" stop-color="#14161c"/></linearGradient>
+                                <linearGradient id="pppd" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#b56a3d"/><stop offset="100%" stop-color="#7a4025"/></linearGradient>
+                                <linearGradient id="ppab" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#2a63d4"/><stop offset="100%" stop-color="#0d3a9e"/></linearGradient>
+                                <linearGradient id="ppdp" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#83738f"/><stop offset="100%" stop-color="#4a3f5a"/></linearGradient>
+                            </defs>
+                            <rect width="200" height="280" fill="url(#ppbg)"/>
+                            <circle cx="150" cy="52" r="70" fill="none" stroke="rgba(255,255,255,.05)"/>
+                            <circle cx="40" cy="140" r="46" fill="none" stroke="rgba(255,255,255,.05)"/>
+                            <text x="100" y="24" text-anchor="middle" font-family="Georgia, serif" font-size="6.5" letter-spacing="2.6" fill="rgba(255,255,255,.5)">PRODUCTS</text>
+                            <defs>
+                                <filter id="pp-shadow" x="-40%" y="-40%" width="180%" height="180%"><feDropShadow dx="0" dy="3" stdDeviation="3" flood-color="#000" flood-opacity=".35"/></filter>
+                                <clipPath id="dpp-clip"><rect x="62" y="112" width="48" height="48" rx="13"/></clipPath>
+                            </defs>
+                            <!-- 拼豆匠：真实 Logo（彩色拼豆圆环），白底 App 图标块 -->
+                            <g transform="rotate(-10 78 64)" filter="url(#pp-shadow)">
+                                <rect x="48" y="34" width="60" height="60" rx="15" fill="#fff"/>
+                                <image href="assets/dou-icon-t.png" x="52" y="38" width="52" height="52"/>
+                            </g>
+                            <!-- All Blue：无官方 Logo，用品牌蓝 + ALL BLUE 文字 -->
+                            <g transform="rotate(8 129 96)" filter="url(#pp-shadow)">
+                                <rect x="103" y="70" width="52" height="52" rx="14" fill="url(#ppab)"/>
+                                <text x="129" y="99" text-anchor="middle" font-family="Georgia, serif" font-size="8" font-weight="700" letter-spacing=".4" fill="#fff">ALL BLUE</text>
+                            </g>
+                            <!-- 豆拼拼：正确 Logo（用户提供的 icon-512.png，浅底圆环） -->
+                            <g transform="rotate(-6 86 136)" filter="url(#pp-shadow)">
+                                <image href="assets/dpp-icon-512.png" x="62" y="112" width="48" height="48" clip-path="url(#dpp-clip)"/>
+                            </g>
+                            <circle cx="146" cy="42" r="2" fill="rgba(255,255,255,.55)"/>
+                            <circle cx="44" cy="118" r="1.6" fill="rgba(255,255,255,.45)"/>
+                            <circle cx="150" cy="142" r="2.2" fill="rgba(255,255,255,.4)"/>
+                        </svg></div>
+                        <div class="sh-mask"></div>
+                        <div class="sh-cap">
+                            <div class="sh-idx">04</div>
+                            <div class="sh-name">个人产品与实践</div>
+                            <div class="sh-desc">拼豆匠 · All Blue · 豆拼拼：三款独立 0→1 产品。</div>
+                            <span class="sh-go">查看 →</span>
+                        </div>
+                    </a>
+                </div>
+                <button class="hw-back" id="hw-back" type="button">
+                    <span class="hw-back-arrow">←</span> 返回首页
+                </button>
+            </div>
+
             <div class="hero-image-overlay"></div>
-        </section>
-
-        <section class="featured-projects">
-            <div class="container">
-                <h2 class="section-title">精选项目</h2>
-                <div class="projects-grid">
-                    <div class="project-card" data-category="landscape-structure">
-                        <div class="project-image">
-                            <img src="images/garden-competition.jpg" alt="花园设计建造大赛项目">
-                            <div class="project-overlay">
-                                <h3 class="project-title">花园设计建造大赛</h3>
-                                <p class="project-category">花园设计</p>
-                                <a href="project1.html" class="project-link">查看详情</a>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="project-card" data-category="rural-transformation">
-                        <div class="project-image">
-                            <img src="images/rural-transformation-project.png" alt="乡村景观改造提升规划设计比赛项目">
-                            <div class="project-overlay">
-                                <h3 class="project-title">乡村景观改造提升规划设计</h3>
-                                <p class="project-category">乡村改造</p>
-                                <a href="project2.html" class="project-link">查看详情</a>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="project-card" data-category="node-design">
-                        <div class="project-image">
-                            <img src="images/lumion节点效果图渲染.jpg" alt="实习景观设计渲染成果项目">
-                            <div class="project-overlay">
-                                <h3 class="project-title">实习景观设计渲染成果</h3>
-                                <p class="project-category">节点设计</p>
-                                <a href="project3.html" class="project-link">查看详情</a>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <section class="about-preview">
-            <div class="container">
-                <div class="about-content">
-                    <div class="about-text">
-                        <h2 class="section-title">关于我</h2>
-                        <p>我是一名大四环境设计专业的学生，热爱自然与设计的结合。通过参与各类景观设计项目和比赛，我不断探索人与自然环境的和谐共生之道。</p>
-                        <p>我的设计理念源于对自然的敬畏和对生活品质的追求，致力于创造既美观又实用的环境空间。</p>
-                        <a href="about.html" class="text-link">了解更多</a>
-                    </div>
-                    <div class="about-image">
-                        <img src="images/profile.jpg" alt="个人照片">
-                    </div>
-                </div>
-            </div>
         </section>
     </main>
 
-    <footer class="footer">
-        <div class="container">
-            <div class="footer-content">
-                <div class="footer-logo">
-                    <h3>何仔轩作品集</h3>
-                    <p>探索自然与设计的和谐共生</p>
-                </div>
-                <div class="footer-links">
-                    <h4>快速链接</h4>
-                    <ul>
-                        <li><a href="index.html">首页</a></li>
-                        <li><a href="portfolio.html">作品集</a></li>
-                        <li><a href="about.html">关于我</a></li>
-                    </ul>
-                </div>
-                <div class="footer-contact">
-                    <h4>联系方式</h4>
-                    <p>电话：13506725461</p>
-                    <p>邮箱：2320959224@qq.com</p>
-                    <div class="social-icons">
-                        <a href="#"><i class="fab fa-weixin"></i></a>
-                        <a href="#"><i class="fab fa-weibo"></i></a>
-                        <a href="#"><i class="fab fa-instagram"></i></a>
-                        <a href="#"><i class="fab fa-linkedin"></i></a>
-                    </div>
-                </div>
-            </div>
-            <div class="footer-bottom">
-                <p>&copy; 2026 何仔轩作品集. 保留所有权利.</p>
-            </div>
-        </div>
-    </footer>
-
     <script src="js/main.js"></script>
+    <script>
+    // ============ 开场动画 Preloader ============
+    (function(){
+        var loader = document.getElementById('intro-loader');
+        if (!loader) return;
+        function dismiss(){
+            loader.classList.add('gone');
+            document.body.classList.add('loaded');
+            setTimeout(function(){ loader.style.display = 'none'; }, 800);
+        }
+        var fired = false;
+        function once(){ if (!fired){ fired = true; dismiss(); } }
+        if (document.readyState === 'complete') once();
+        else window.addEventListener('load', once);
+        setTimeout(once, 2400);
+    })();
+
+    // ============ Hero 原地切换 A↔B ============
+    (function(){
+        var content = document.getElementById('hero-content');
+        var works   = document.getElementById('hero-works');
+        var cta     = document.getElementById('cta-btn');
+        var backBtn = document.getElementById('hw-back');
+        var cards   = works.querySelectorAll('.sh-card');
+        var T_EXIT  = 480;
+        var STAGGER = 110;
+
+        function goB(){
+            if (works.classList.contains('on')) return;
+            content.classList.add('leaving');
+            setTimeout(function(){
+                works.classList.add('on');
+                document.body.classList.add('hero-b');
+                cards.forEach(function(c, i){
+                    setTimeout(function(){ c.classList.add('in'); }, i * STAGGER);
+                });
+            }, T_EXIT);
+        }
+
+        function goA(){
+            if (!works.classList.contains('on')) return;
+            cards.forEach(function(c){ c.classList.remove('in'); });
+            works.classList.remove('on');
+            document.body.classList.remove('hero-b');
+            setTimeout(function(){ content.classList.remove('leaving'); }, 700);
+        }
+
+        cta.addEventListener('click', goB);
+        backBtn.addEventListener('click', goA);
+        document.addEventListener('keydown', function(e){
+            if (e.key === 'Escape' && works.classList.contains('on')) goA();
+        });
+    })();
+    </script>
 </body>
 </html>
+
+

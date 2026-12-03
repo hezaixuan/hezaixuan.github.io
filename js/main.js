@@ -18,12 +18,11 @@ document.addEventListener('DOMContentLoaded', function() {
     let ticking = false;
     function updateHeader() {
         const header = document.querySelector('.header');
-        if (window.scrollY > 100) {
-            header.style.backgroundColor = 'rgba(247, 244, 238, 0.96)';
-            header.style.boxShadow = '0 4px 14px rgba(74, 70, 63, 0.08)';
+        if (!header) { ticking = false; return; }
+        if (window.scrollY > 80) {
+            header.classList.add('scrolled');
         } else {
-            header.style.backgroundColor = '';
-            header.style.boxShadow = 'none';
+            header.classList.remove('scrolled');
         }
         ticking = false;
     }
@@ -34,6 +33,7 @@ document.addEventListener('DOMContentLoaded', function() {
             ticking = true;
         }
     });
+    updateHeader();
     
     // 平滑滚动
     document.querySelectorAll('a[href^="#"]').forEach(anchor => {

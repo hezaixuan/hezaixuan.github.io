@@ -1,7 +1,8 @@
 /* 关于页面特定样式 */
 .page-hero {
     position: relative;
-    height: 30vh;
+    height: 42vh;
+    min-height: 320px;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -15,9 +16,9 @@
     left: 0;
     width: 100%;
     height: 100%;
-    background: url('../images/about-hero.jpg') no-repeat center center/cover;
-    filter: brightness(0.7);
+    background: url('../images/hero-bg.jpg') no-repeat center center/cover;
     z-index: -2;
+    transform: scale(1.05);
 }
 
 .hero-image-overlay {
@@ -26,7 +27,10 @@
     left: 0;
     width: 100%;
     height: 100%;
-    background: linear-gradient(135deg, rgba(46, 125, 50, 0.7), rgba(109, 76, 65, 0.7));
+    background: linear-gradient(180deg,
+        rgba(18, 28, 20, 0.72) 0%,
+        rgba(18, 28, 20, 0.5) 55%,
+        rgba(18, 28, 20, 0.72) 100%);
     z-index: -1;
 }
 
@@ -49,6 +53,27 @@
 .about-intro {
     padding: 80px 0;
     background-color: white;
+}
+
+/* 本页为左照片、右文字的双栏排版（沿用最初版式） */
+.about-intro .about-text h2 {
+    font-size: 2rem;
+}
+
+.about-intro .personal-info {
+    margin-top: 26px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4px 24px;
+}
+
+.about-intro .personal-info p {
+    font-size: .95rem;
+    margin-bottom: 0;
+}
+
+.about-intro .personal-info a {
+    color: var(--forest-green);
 }
 
 .about-content {

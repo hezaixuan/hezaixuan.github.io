@@ -3,8 +3,8 @@
 /* 顶部 Banner */
 .page-hero {
     position: relative;
-    height: 42vh;
-    min-height: 300px;
+    height: 52vh;
+    min-height: 360px;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -15,14 +15,18 @@
     content: '';
     position: absolute;
     inset: 0;
-    background: url('../images/lumion节点效果图渲染3.jpg') no-repeat center center/cover;
+    background: url('../images/hero-bg.jpg') no-repeat center center/cover;
     z-index: -2;
+    transform: scale(1.05);
 }
 
 .page-hero .hero-image-overlay {
     position: absolute;
     inset: 0;
-    background: linear-gradient(180deg, rgba(38, 54, 42, 0.72) 0%, rgba(38, 54, 42, 0.62) 100%);
+    background: linear-gradient(180deg,
+        rgba(18, 28, 20, 0.7) 0%,
+        rgba(18, 28, 20, 0.5) 55%,
+        rgba(18, 28, 20, 0.72) 100%);
     z-index: -1;
 }
 
