@@ -17,12 +17,14 @@
 </head>
 <body class="body-hero">
 
-    <!-- ============ 开场动画 Preloader ============ -->
+    <!-- ============ 开场动画 Preloader：取景框展开 ============ -->
     <div class="intro-loader" id="intro-loader">
-        <div class="il-inner">
-            <div class="il-mark">何</div>
-            <div class="il-sub">HE&nbsp;ZAI&nbsp;XUAN</div>
-            <div class="il-bar"></div>
+        <div class="il-frame">
+            <img src="images/hero-bg.jpg" alt="森林">
+            <div class="il-caption">
+                <div class="il-word" id="il-word">PORTFOLIO</div>
+                <div class="il-sub">何仔轩 · 我的世界，从这里展开</div>
+            </div>
         </div>
     </div>
 
@@ -163,16 +165,28 @@
     (function(){
         var loader = document.getElementById('intro-loader');
         if (!loader) return;
+        var word = document.getElementById('il-word');
+        var start = Date.now();
+        var fired = false;
+
+        // Depth Text：文字随鼠标轻微视差
+        if (word && window.matchMedia('(pointer: fine)').matches) {
+            loader.addEventListener('mousemove', function(e){
+                var dx = (e.clientX / window.innerWidth - .5) * 20;
+                var dy = (e.clientY / window.innerHeight - .5) * 12;
+                word.style.transform = 'translate(' + dx + 'px,' + dy + 'px)';
+            });
+        }
+
         function dismiss(){
             loader.classList.add('gone');
             document.body.classList.add('loaded');
-            setTimeout(function(){ loader.style.display = 'none'; }, 800);
+            setTimeout(function(){ loader.style.display = 'none'; }, 700);
         }
-        var fired = false;
-        function once(){ if (!fired){ fired = true; dismiss(); } }
-        if (document.readyState === 'complete') once();
-        else window.addEventListener('load', once);
-        setTimeout(once, 2400);
+        // 保证取景框展开动画完整播放（0.8s 延迟 + 1.15s 展开 + 停留）
+        setTimeout(function(){
+            if (!fired) { fired = true; dismiss(); }
+        }, Math.max(0, 2700 - (Date.now() - start)));
     })();
 
     // ============ Hero 原地切换 A↔B ============

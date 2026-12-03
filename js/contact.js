@@ -4,6 +4,20 @@ document.addEventListener('DOMContentLoaded', function() {
     const statusEl = document.getElementById('form-status');
     const btnText = submitBtn ? submitBtn.querySelector('span') : null;
 
+    // Reflective Card：鼠标移动时轻微倾斜
+    const idCard = document.getElementById('id-card');
+    if (idCard && window.matchMedia('(pointer: fine)').matches) {
+        idCard.addEventListener('mousemove', function(e) {
+            const r = idCard.getBoundingClientRect();
+            const rx = ((e.clientY - r.top) / r.height - .5) * -10;
+            const ry = ((e.clientX - r.left) / r.width - .5) * 12;
+            idCard.style.transform = 'perspective(800px) rotateX(' + rx + 'deg) rotateY(' + ry + 'deg)';
+        });
+        idCard.addEventListener('mouseleave', function() {
+            idCard.style.transform = '';
+        });
+    }
+
     if (!contactForm) return;
 
     function setStatus(text, color) {
