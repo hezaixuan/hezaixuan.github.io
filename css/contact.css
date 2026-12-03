@@ -22,13 +22,47 @@
     grid-area: 1 / 1;
     backface-visibility: hidden;
     -webkit-backface-visibility: hidden;
-    background: #fff;
+    background: linear-gradient(150deg, #46544a 0%, #232b26 55%, #3d4a41 100%);
+    color: #f5f2ec;
     border-radius: 20px;
     padding: 40px;
-    box-shadow: 0 12px 40px rgba(35,40,36,.08);
+    box-shadow: 0 18px 44px rgba(35,40,36,.28);
 }
 
 .flip-back { transform: rotateY(180deg); }
+
+/* 深色卡片内的文字与控件统一 */
+.flip-face .section-title { color: #f5f2ec; }
+.flip-face .section-title::after { background: rgba(245,242,236,.45); }
+.flip-face .contact-intro,
+.flip-face .form-intro { color: rgba(245,242,236,.78); }
+.flip-face .contact-details h3 { color: #f5f2ec; }
+.flip-face .contact-details p { color: rgba(245,242,236,.78); }
+.flip-face .contact-icon { background: rgba(255,255,255,.12); color: #e6efe2; }
+.flip-face .id-card {
+    background: rgba(255,255,255,.05);
+    border: 1px solid rgba(255,255,255,.14);
+    box-shadow: none;
+}
+
+.flip-back .contact-form { background: transparent; padding: 0; box-shadow: none; }
+.flip-back #contact-form { background: transparent; padding: 0; box-shadow: none; border-radius: 0; }
+.flip-back .form-group label { color: rgba(245,242,236,.88); }
+.flip-back .form-group input,
+.flip-back .form-group textarea {
+    background: rgba(255,255,255,.08);
+    border: 1px solid rgba(255,255,255,.2);
+    color: #f5f2ec;
+}
+.flip-back .form-group input:focus,
+.flip-back .form-group textarea:focus {
+    outline: none;
+    border-color: rgba(255,255,255,.5);
+    background: rgba(255,255,255,.13);
+}
+.flip-back .submit-btn { background: #f5f2ec; color: #232b26; }
+.flip-back .submit-btn:hover { background: #fff; }
+#form-status { color: rgba(245,242,236,.9); }
 
 .flip-trigger {
     display: block;
@@ -36,22 +70,22 @@
     padding: 12px 28px;
     border-radius: 30px;
     border: none;
-    background: var(--forest-green);
-    color: #fff;
+    background: #f5f2ec;
+    color: #232b26;
     font-size: 15px;
     cursor: pointer;
     transition: background .25s ease, transform .25s ease;
 }
 
-.flip-trigger:hover { background: var(--sage-green); transform: translateY(-2px); }
+.flip-trigger:hover { background: #fff; transform: translateY(-2px); }
 
 .flip-back-btn {
     background: transparent;
-    color: var(--forest-green);
-    border: 1px solid var(--forest-green);
+    color: #f5f2ec;
+    border: 1px solid rgba(245,242,236,.5);
 }
 
-.flip-back-btn:hover { background: var(--pale-green); }
+.flip-back-btn:hover { background: rgba(255,255,255,.1); color: #fff; }
 
 @media (max-width: 768px) {
     .flip-face { padding: 26px 20px; }

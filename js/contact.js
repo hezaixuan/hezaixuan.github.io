@@ -81,6 +81,8 @@ document.addEventListener('DOMContentLoaded', function() {
             emailjs.send('service_1dziesq', 'template_7364jel', {
                 from_name: data.from_name,
                 from_email: data.from_email,
+                name: data.from_name,
+                email: data.from_email,
                 reply_to: data.from_email,
                 subject: data.subject,
                 message: data.message
@@ -92,7 +94,7 @@ document.addEventListener('DOMContentLoaded', function() {
         }).catch(function(err) {
             console.error('EmailJS 错误:', err);
             const detail = err && (err.text || err.message) ? '（' + (err.text || err.message) + '）' : '';
-            setStatus('发送失败' + detail + '。请确认通过 http://localhost:8080 打开本站，或直接发邮件到 2320959224@qq.com。', '#c0392b');
+            setStatus('发送失败' + detail + '。也可直接发邮件到 2320959224@qq.com。', '#ffb3a7');
         }).finally(resetBtn);
     });
 });
