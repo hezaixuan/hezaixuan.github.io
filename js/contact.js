@@ -4,17 +4,21 @@ document.addEventListener('DOMContentLoaded', function() {
     const statusEl = document.getElementById('form-status');
     const btnText = submitBtn ? submitBtn.querySelector('span') : null;
 
-    // Reflective Card：鼠标移动时轻微倾斜
-    const idCard = document.getElementById('id-card');
-    if (idCard && window.matchMedia('(pointer: fine)').matches) {
-        idCard.addEventListener('mousemove', function(e) {
-            const r = idCard.getBoundingClientRect();
-            const rx = ((e.clientY - r.top) / r.height - .5) * -10;
-            const ry = ((e.clientX - r.left) / r.width - .5) * 12;
-            idCard.style.transform = 'perspective(800px) rotateX(' + rx + 'deg) rotateY(' + ry + 'deg)';
+    // 金属卡：鼠标悬停时倾斜 + 高光跟随
+    const metalCard = document.getElementById('flip-card');
+    const frontFace = metalCard ? metalCard.querySelector('.flip-front') : null;
+    if (metalCard && frontFace && window.matchMedia('(pointer: fine)').matches) {
+        metalCard.addEventListener('mousemove', function(e) {
+            if (metalCard.classList.contains('flipped')) return;
+            const r = metalCard.getBoundingClientRect();
+            const px = (e.clientX - r.left) / r.width;
+            const py = (e.clientY - r.top) / r.height;
+            frontFace.style.setProperty('--mx', (px * 100) + '%');
+            frontFace.style.setProperty('--my', (py * 100) + '%');
+            frontFace.style.transform = 'perspective(1100px) rotateX(' + ((py - .5) * -9) + 'deg) rotateY(' + ((px - .5) * 11) + 'deg)';
         });
-        idCard.addEventListener('mouseleave', function() {
-            idCard.style.transform = '';
+        metalCard.addEventListener('mouseleave', function() {
+            frontFace.style.transform = '';
         });
     }
 

@@ -1,4 +1,32 @@
 /* 全局样式重置 */
+/* 详情页左上角：返回作品区 */
+.back-works {
+    position: fixed;
+    top: 86px;
+    left: 22px;
+    z-index: 1200;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 9px 16px;
+    border-radius: 30px;
+    background: rgba(22, 28, 22, .55);
+    color: #fff;
+    font-size: 13px;
+    text-decoration: none;
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border: 1px solid rgba(255,255,255,.18);
+    transition: background .25s ease, transform .25s ease;
+}
+.back-works:hover {
+    background: rgba(22, 28, 22, .8);
+    transform: translateX(-2px);
+}
+@media (max-width: 768px) {
+    .back-works { top: 12px; left: 12px; padding: 8px 13px; font-size: 12px; }
+}
+
 * {
     margin: 0;
     padding: 0;

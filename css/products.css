@@ -800,6 +800,33 @@ body.loaded .cta-button   { animation: fadeInUp 1s ease .65s forwards; }
     border-color: #fff;
 }
 
+/* ===== Accordion Gallery 手感优化 ===== */
+/* 展开更顺滑，带一点回弹感 */
+.sh-card {
+    transition:
+        width .62s cubic-bezier(.22,.61,.36,1),
+        box-shadow .5s ease,
+        transform .5s cubic-bezier(.22,.61,.36,1),
+        filter .5s ease,
+        opacity .5s ease;
+}
+/* 展开时其余卡片退后、变暗，突出当前作品 */
+.sh-gallery:hover .sh-card:not(:hover) {
+    filter: grayscale(.65) brightness(.66) saturate(.8);
+}
+/* 图片视差：JS 根据鼠标位置微调 */
+.sh-card .sh-img img {
+    transform: scale(1.08);
+    transition: transform .35s ease-out;
+    will-change: transform;
+}
+/* 说明文字整体随展开轻轻上浮 */
+.sh-card .sh-cap {
+    transform: translateY(6px);
+    transition: transform .5s cubic-bezier(.22,.61,.36,1);
+}
+.sh-card:hover .sh-cap { transform: translateY(0); }
+
 /* 返回按钮 */
 .hw-back {
     margin-top: 24px;

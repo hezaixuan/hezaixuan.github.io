@@ -223,6 +223,21 @@
             setTimeout(function(){ cta.click(); }, 60);
         }
 
+        // Accordion Gallery：图片随鼠标轻微视差
+        if (window.matchMedia('(pointer: fine)').matches) {
+            cards.forEach(function(card){
+                var img = card.querySelector('.sh-img img');
+                if (!img) return;
+                card.addEventListener('mousemove', function(e){
+                    var r = card.getBoundingClientRect();
+                    var px = (e.clientX - r.left) / r.width - .5;
+                    var py = (e.clientY - r.top) / r.height - .5;
+                    img.style.transform = 'scale(1.12) translate(' + (-px * 16) + 'px,' + (-py * 12) + 'px)';
+                });
+                card.addEventListener('mouseleave', function(){ img.style.transform = ''; });
+            });
+        }
+
         function goB(){
             if (works.classList.contains('on')) return;
             content.classList.add('leaving');

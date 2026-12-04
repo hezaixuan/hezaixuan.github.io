@@ -83,7 +83,13 @@
     border-radius: 50%;
     background: #3d9b4f;
 }
-.metal-main { margin-top: 150px; }
+.metal-main { margin-top: 120px; }
+.metal-en {
+    font-size: 10px;
+    letter-spacing: 4px;
+    color: #6a7178;
+    margin-bottom: 6px;
+}
 .metal-name {
     font-family: 'Noto Serif SC', serif;
     font-size: 30px;
@@ -91,21 +97,61 @@
     letter-spacing: 1px;
 }
 .metal-role { margin-top: 5px; font-size: 13px; color: #4a5158; }
-.metal-idlabel { margin-top: 26px; font-size: 10px; letter-spacing: 1px; color: #6a7178; }
-.metal-idnum { margin-top: 3px; font-size: 14px; letter-spacing: 2px; color: #2c3237; }
-.metal-chip {
-    position: absolute;
-    right: 32px;
-    bottom: 108px;
-    width: 34px; height: 34px;
-    border-radius: 10px;
-    border: 1px solid rgba(0,0,0,.25);
+
+.metal-row {
     display: flex;
+    align-items: baseline;
+    gap: 12px;
+    margin-top: 14px;
+}
+.metal-row + .metal-row { margin-top: 8px; }
+.metal-tag {
+    min-width: 42px;
+    font-size: 9px;
+    letter-spacing: 1.5px;
+    color: #6a7178;
+}
+.metal-val {
+    font-size: 14px;
+    letter-spacing: 1.2px;
+    color: #2c3237;
+}
+
+/* 右下角圆角小方块：联系我 */
+.metal-contact {
+    position: absolute;
+    right: 28px;
+    bottom: 28px;
+    width: 66px;
+    height: 66px;
+    border-radius: 18px;
+    border: 1px solid rgba(255,255,255,.45);
+    background: rgba(35,39,43,.88);
+    color: #f4f5f6;
+    display: flex;
+    flex-direction: column;
     align-items: center;
     justify-content: center;
-    color: #3a4046;
-    font-size: 15px;
+    gap: 2px;
+    font-size: 12px;
+    cursor: pointer;
+    transition: transform .25s ease, background .25s ease;
 }
+.metal-contact .mc-arrow { font-size: 14px; }
+.metal-contact:hover { background: #23272b; transform: translateY(-3px); }
+
+/* 悬停时的聚光高光 */
+.flip-front::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(320px circle at var(--mx, 50%) var(--my, 50%), rgba(255,255,255,.55), transparent 62%);
+    opacity: 0;
+    transition: opacity .3s ease;
+    pointer-events: none;
+}
+.flip-front:hover::after { opacity: 1; }
+.flip-front { transition: transform .18s ease-out; }
 
 /* 背面表单在金属底上的可读性 */
 .flip-face .section-title { color: #23272b; }
