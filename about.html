@@ -268,51 +268,12 @@
 
     <script src="js/main.js"></script>
     <script>
-    // 强制以“下载”方式保存 PDF，而不是在浏览器里打开
+    // 下载按钮使用浏览器原生下载（带进度条），不经过 fetch，避免大文件长时间等待
     document.querySelectorAll('.cv-btn').forEach(function (btn) {
-        btn.addEventListener('click', function (e) {
-            var url = btn.getAttribute('href');
-            var name = btn.getAttribute('download') || '何仔轩简历.pdf';
-
-            // 本地双击打开（file://）时直接用浏览器原生下载，不走 fetch
-            if (location.protocol === 'file:') {
-                btn.setAttribute('download', name);
-                return;
-            }
-
-            e.preventDefault();
-            var old = btn.innerHTML;
-            btn.innerHTML = '下载中...';
-
-            function saveBlob(blob) {
-                // 强制二进制流类型，浏览器不会再用 PDF 阅读器打开
-                var bin = new Blob([blob], { type: 'application/octet-stream' });
-                var obj = URL.createObjectURL(bin);
-                var a = document.createElement('a');
-                a.href = obj;
-                a.download = name;
-                document.body.appendChild(a);
-                a.click();
-                a.remove();
-                setTimeout(function () { URL.revokeObjectURL(obj); }, 5000);
-            }
-
-            fetch(url, { cache: 'no-store' }).then(function (r) {
-                if (!r.ok) throw new Error('HTTP ' + r.status);
-                return r.blob();
-            }).then(saveBlob).catch(function () {
-                // 兜底：仍用 download 属性触发下载，不打开预览页
-                var a = document.createElement('a');
-                a.href = url;
-                a.download = name;
-                document.body.appendChild(a);
-                a.click();
-                a.remove();
-            }).finally(function () {
-                btn.innerHTML = old;
-            });
+        btn.addEventListener('click', function () {
+            btn.setAttribute('download', btn.getAttribute('download') || '何仔轩简历.pdf');
         });
     });
-    </script>
+</script>
 </body>
 </html>
