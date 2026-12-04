@@ -4,21 +4,19 @@ document.addEventListener('DOMContentLoaded', function() {
     const statusEl = document.getElementById('form-status');
     const btnText = submitBtn ? submitBtn.querySelector('span') : null;
 
-    // 金属卡：鼠标悬停时倾斜 + 高光跟随
+    // 金属卡：鼠标移动时高光跟随（不做 3D 倾斜，避免按钮位置漂移导致点不到）
     const metalCard = document.getElementById('flip-card');
     const frontFace = metalCard ? metalCard.querySelector('.flip-front') : null;
     if (metalCard && frontFace && window.matchMedia('(pointer: fine)').matches) {
+        const backFace = metalCard.querySelector('.flip-back');
         metalCard.addEventListener('mousemove', function(e) {
-            if (metalCard.classList.contains('flipped')) return;
             const r = metalCard.getBoundingClientRect();
             const px = (e.clientX - r.left) / r.width;
             const py = (e.clientY - r.top) / r.height;
-            frontFace.style.setProperty('--mx', (px * 100) + '%');
-            frontFace.style.setProperty('--my', (py * 100) + '%');
-            metalCard.style.transform = 'perspective(1100px) rotateX(' + ((py - .5) * -7) + 'deg) rotateY(' + ((px - .5) * 9) + 'deg)';
-        });
-        metalCard.addEventListener('mouseleave', function() {
-            metalCard.style.transform = '';
+            const target = metalCard.classList.contains('flipped') ? backFace : frontFace;
+            if (!target) return;
+            target.style.setProperty('--mx', (px * 100) + '%');
+            target.style.setProperty('--my', (py * 100) + '%');
         });
     }
 
@@ -26,11 +24,28 @@ document.addEventListener('DOMContentLoaded', function() {
     const flipCard = document.getElementById('flip-card');
     const toForm = document.getElementById('to-form');
     const toInfo = document.getElementById('to-info');
+    const toInfoTop = document.getElementById('to-info-top');
+
+    // 翻面动画：只补一个临时类，动画结束时移除
+    let turnTimer = null;
+    function turn() {
+        flipCard.classList.add('turning');
+        clearTimeout(turnTimer);
+        turnTimer = setTimeout(function() { flipCard.classList.remove('turning'); }, 640);
+    }
+
     if (flipCard && toForm) toForm.addEventListener('click', function() {
-        flipCard.style.transform = '';
+        turn();
         flipCard.classList.add('flipped');
     });
-    if (flipCard && toInfo) toInfo.addEventListener('click', function() { flipCard.classList.remove('flipped'); });
+    if (flipCard) {
+        [toInfo, toInfoTop].forEach(function(btn) {
+            if (btn) btn.addEventListener('click', function() {
+                turn();
+                flipCard.classList.remove('flipped');
+            });
+        });
+    }
 
     if (!contactForm) return;
 

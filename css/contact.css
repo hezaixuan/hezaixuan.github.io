@@ -7,24 +7,26 @@
 .flip-card {
     max-width: 620px;
     margin: 0 auto;
-    perspective: 1600px;
-    transition: transform .18s ease-out;
 }
 
 .flip-inner {
     display: grid;
-    transform-style: preserve-3d;
-    transition: transform .75s cubic-bezier(.7,0,.2,1);
 }
 
-.flip-card.flipped .flip-inner { transform: rotateY(180deg); }
+/* 用 2D 收缩模拟翻面：3D rotateY 会让背面在部分浏览器里命中区域错位 */
+.flip-card.turning .flip-inner { animation: flipTurn .62s cubic-bezier(.5, 0, .5, 1); }
+
+@keyframes flipTurn {
+    0%   { transform: scaleX(1); }
+    48%  { transform: scaleX(.03); }
+    52%  { transform: scaleX(.03); }
+    100% { transform: scaleX(1); }
+}
 
 .flip-face {
     grid-area: 1 / 1;
     position: relative;
     overflow: hidden;
-    backface-visibility: hidden;
-    -webkit-backface-visibility: hidden;
     background: linear-gradient(140deg, #f2f3f4 0%, #d2d5d8 24%, #f7f8f9 48%, #c0c5c9 74%, #e9ebec 100%);
     color: #23272b;
     border: 1px solid rgba(255,255,255,.65);
@@ -61,9 +63,45 @@
 .contact-section .container { width: 100%; }
 
 .flip-back .form-group { margin-bottom: 14px; }
-.flip-back .form-group textarea { min-height: 110px; }
+.flip-back .form-group textarea { min-height: 110px; }/* 翻到一半时整体切换可见卡面：既保留动画，又保证背面表单可点击、可输入 */
+.flip-front { visibility: visible; transition: visibility 0s linear .31s; }
+.flip-back { visibility: hidden; transition: visibility 0s linear .31s; }
+.flip-card.flipped .flip-front { visibility: hidden; pointer-events: none; }
+.flip-card.flipped .flip-back { visibility: visible; pointer-events: auto; }
 
-.flip-back { transform: rotateY(180deg); }
+/* 背面也用同款聚光高光，悬停时跟随鼠标 */
+.flip-back::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(340px circle at var(--mx, 50%) var(--my, 50%), rgba(255,255,255,.3), transparent 62%);
+    opacity: 0;
+    transition: opacity .3s ease;
+    pointer-events: none;
+}
+.flip-card.flipped:hover .flip-back::after { opacity: 1; }
+
+/* 背面右上角的关闭按钮：不用滚到底也能翻回正面 */
+.flip-back .flip-close {
+    position: absolute;
+    top: 18px;
+    right: 18px;
+    z-index: 3;
+    width: 34px;
+    height: 34px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    border: 1px solid rgba(35, 39, 43, .22);
+    background: rgba(255, 255, 255, .55);
+    color: #23272b;
+    font-size: 19px;
+    line-height: 1;
+    cursor: pointer;
+    transition: background .22s ease, color .22s ease;
+}
+.flip-back .flip-close:hover { background: #23272b; color: #f4f5f6; }
 
 /* 金属 ID 卡正面 */
 .metal-top {

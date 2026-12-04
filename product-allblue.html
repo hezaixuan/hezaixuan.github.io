@@ -6,10 +6,11 @@
     <title>All Blue - 何仔轩作品集</title>
     <link rel="stylesheet" href="css/style.css">
     <link rel="stylesheet" href="css/products.css">
+    <link rel="stylesheet" href="css/allblue.css">
     <link rel="stylesheet" href="css/all.min.css">
     <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700&family=Noto+Serif+SC:wght@400;600;700&display=swap" rel="stylesheet">
 </head>
-<body>
+<body class="ab-page">
     <a class="back-works" href="index.html#works" aria-label="返回作品集">← 返回作品集</a>
 
     <header class="header">
@@ -25,61 +26,217 @@
     </header>
 
     <main>
-        <section class="p-hero">
-            <div class="container">
-                <a class="p-back" href="index.html#works">← 返回作品集</a>
-                <div class="p-hero-row">
+        <!-- Hero -->
+        <section class="ab-hero">
+            <div class="ab-container">
+                <div class="ab-hero-grid">
                     <div>
-                        <div class="p-title-wrap">
-                            <div class="p-no">02</div>
-                            <div class="p-title">All Blue</div>
+                        <div class="ab-eyebrow"><i></i>ALL BLUE · 2026</div>
+                        <h1 class="ab-title">All Blue</h1>
+                        <p class="ab-tagline">不是回得更快，<br>是更像<strong>真的在陪你</strong>。</p>
+                        <div class="ab-meta">
+                            <span>AI 陪伴机器人自助平台</span>
+                            <span>机器人代运维服务</span>
+                            <span>2026.09 至今</span>
+                            <span>独立负责人</span>
                         </div>
-                        <div class="p-sub">AI 陪伴机器人自助平台与代运维服务 ｜ 2026.09 至今 · 独立负责人</div>
+                        <div class="ab-badge">小范围测试阶段 · 已上线运行</div>
                     </div>
-                    <div class="p-badge pending">小范围测试阶段</div>
+                    <div class="ab-phone">
+                        <img src="assets/ab-chat-blue.jpg" alt="All Blue 对话界面：长期记忆与上下文">
+                    </div>
                 </div>
-                <p class="p-intro">用户普遍卡在「环境搭建、插件冲突」上。产品把常用能力内置，把上手流程压缩成<b>「登录 + 填 API Key 即可使用」</b>。</p>
+
+                <div class="ab-facts">
+                    <div>
+                        <div class="n">50<small>人</small></div>
+                        <div class="t">注册用户 · 上线约 20 天</div>
+                    </div>
+                    <div>
+                        <div class="n">30<small>+ 次</small></div>
+                        <div class="t">版本迭代 · 逐版记录变更</div>
+                    </div>
+                    <div>
+                        <div class="n">1<small>位</small></div>
+                        <div class="t">持续付费用户</div>
+                    </div>
+                </div>
             </div>
         </section>
 
-        <section class="pd-sec">
-            <div class="container">
-                <div class="pd-body">
-                    <div class="gallery reveal" data-gallery>
-                        <div class="g-stage"><img class="g-main" src="assets/ab-chat-blue.jpg" alt="All Blue 长期记忆" data-slides='[{"src":"assets/ab-chat-blue.jpg","ct":"长期记忆","cd":"TA 记得用户此前说过的配色偏好，能主动接上下文"},{"src":"assets/ab-settings.jpg","ct":"人格与情绪","cd":"心情、设定、说话方式、拟人回复与主动找人均可调"}]'><button class="g-arrow prev" aria-label="上一张">‹</button><button class="g-arrow next" aria-label="下一张">›</button></div>
-                        <div class="g-caption">
-                            <div class="ct">长期记忆</div>
-                            <div class="cd">TA 记得用户此前说过的配色偏好，能主动接上下文</div>
-                        </div>
-                        <div class="g-count">01 / 02</div>
-                    </div>
+        <!-- 起点 -->
+        <section class="ab-sec tight">
+            <div class="ab-container">
+                <p class="ab-lead">用户普遍卡在「环境搭建、插件冲突」上。产品把常用能力内置，把上手流程压缩成 <b>「登录 + 填 API Key 即可使用」</b>——不装客户端，也不要求用户懂代码。</p>
+            </div>
+        </section>
 
-                    <div class="notes reveal">
-                        <div class="note">
-                            <h4>人格与记忆</h4>
-                            <p>长期记忆保留用户偏好；心情起伏、说话方式、拟人回复与主动找人均可调，让对话更接近真实的人。</p>
+        <!-- 五个片段 -->
+        <section class="ab-sec">
+            <div class="ab-container">
+                <div class="ab-kicker">01 — 五个片段</div>
+                <h2>先承认这五件事，<br>再谈陪伴。</h2>
+                <p class="ab-sub">All Blue 的功能介绍片，每一条都从一个真实的抱怨开始。点开可以直接播放。</p>
+
+                <div class="ab-films">
+                    <figure class="ab-film">
+                        <video src="assets/allblue/01-reply.mp4" poster="assets/ab-video-01-reply.jpg" controls preload="none" playsinline></video>
+                        <figcaption>
+                            <div class="fn">01 / REPLY</div>
+                            <h3>更真实的回复</h3>
+                            <p>秒回不等于在说话。先接住语气和上下文，再给回应，而不是把同一句模板翻来覆去。</p>
+                        </figcaption>
+                    </figure>
+                    <figure class="ab-film">
+                        <video src="assets/allblue/02-emotion.mp4" poster="assets/ab-video-02-emotion.jpg" controls preload="none" playsinline></video>
+                        <figcaption>
+                            <div class="fn">02 / EMOTION</div>
+                            <h3>TA 有自己的情绪</h3>
+                            <p>心情不是开关。同一句话，在不同状态下有不同的反应，而不是永远「我理解你」。</p>
+                        </figcaption>
+                    </figure>
+                    <figure class="ab-film">
+                        <video src="assets/allblue/03-voice.mp4" poster="assets/ab-video-03-voice.jpg" controls preload="none" playsinline></video>
+                        <figcaption>
+                            <div class="fn">03 / VOICE</div>
+                            <h3>会说话的声音</h3>
+                            <p>音色、语速、语气都可调。开口不再是同一个电子音，听起来像一个人。</p>
+                        </figcaption>
+                    </figure>
+                    <figure class="ab-film">
+                        <video src="assets/allblue/04-cohabit.mp4" poster="assets/ab-video-04-cohabit.jpg" controls preload="none" playsinline></video>
+                        <figcaption>
+                            <div class="fn">04 / CO-HABIT</div>
+                            <h3>共养体系</h3>
+                            <p>群聊里共用一只 TA，今日用量当天可查。谁在聊、花掉多少，都看得见。</p>
+                        </figcaption>
+                    </figure>
+                    <figure class="ab-film">
+                        <video src="assets/allblue/05-dream.mp4" poster="assets/ab-video-05-dream.jpg" controls preload="none" playsinline></video>
+                        <figcaption>
+                            <div class="fn">05 / DREAM</div>
+                            <h3>TA 会做梦</h3>
+                            <p>关掉窗口之后，TA 也有自己的时间线。下次打开，不是回到原地，而是接着往下走。</p>
+                        </figcaption>
+                    </figure>
+                    <article class="ab-film ab-film-quote">
+                        <figcaption>
+                            <div class="fn">NOTE</div>
+                            <h3>「先让它像个人，<br>再让它有用。」</h3>
+                            <p>功能顺序也是这么排的：先把语气、情绪和声音做对，再谈能力和额度。</p>
+                        </figcaption>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- 上手三步 -->
+        <section class="ab-sec">
+            <div class="ab-container">
+                <div class="ab-steps">
+                    <div>
+                        <div class="ab-kicker">02 — 上手</div>
+                        <h2>把「搭环境」<br>这件事，直接从流程里删掉。</h2>
+                        <ol class="ab-step-list">
+                            <li>
+                                <span class="n">01</span>
+                                <div>
+                                    <h3>起个名字</h3>
+                                    <p>TA 叫什么，你说了算。名字会出现在聊天、设置和每一处称呼里。</p>
+                                </div>
+                            </li>
+                            <li>
+                                <span class="n">02</span>
+                                <div>
+                                    <h3>写下设定</h3>
+                                    <p>性格、说话方式、你在意的事。设定写得越具体，越不像一个通用客服。</p>
+                                </div>
+                            </li>
+                            <li>
+                                <span class="n">03</span>
+                                <div>
+                                    <h3>填一个密钥</h3>
+                                    <p>DeepSeek、硅基流动等 11 家模型任选，填完即可开始，不需要命令行。</p>
+                                </div>
+                            </li>
+                        </ol>
+                    </div>
+                    <figure class="ab-shot">
+                        <img class="zoomable" src="assets/ab-video-promo.jpg" alt="All Blue 三步创建流程：起个名字、写下设定、填一个密钥">
+                    </figure>
+                </div>
+            </div>
+        </section>
+
+        <!-- 能力 -->
+        <section class="ab-sec">
+            <div class="ab-container">
+                <div class="ab-kicker">03 — 能做什么</div>
+                <h2>不是更多按钮，<br>是更像一个人的细节。</h2>
+                <div class="ab-feats">
+                    <article class="ab-feat">
+                        <div class="fi">MEMORY</div>
+                        <h3>人格与记忆</h3>
+                        <p>长期记忆保留用户偏好，能主动接上此前的上下文，不用每次从头解释。</p>
+                    </article>
+                    <article class="ab-feat">
+                        <div class="fi">MOOD</div>
+                        <h3>情绪与心情</h3>
+                        <p>心情起伏、说话方式、拟人回复与主动找人均可调，让对话有起伏。</p>
+                    </article>
+                    <article class="ab-feat">
+                        <div class="fi">VOICE</div>
+                        <h3>声音与语气</h3>
+                        <p>可选音色与语速，同一段话换个说法，听起来就不再是播报。</p>
+                    </article>
+                    <article class="ab-feat">
+                        <div class="fi">ACCESS</div>
+                        <h3>添加到主屏幕</h3>
+                        <p>网页端直接使用，添加到主屏幕即可像 App 一样打开，省掉客户端安装。</p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- 交付与运维 -->
+        <section class="ab-sec">
+            <div class="ab-container">
+                <div class="ab-ops">
+                    <div>
+                        <div class="ab-kicker">04 — 交付</div>
+                        <h2>交付不是<br>把链接发过去。</h2>
+                        <p class="ab-sub">网页端自助平台与机器人代运维两条线并行，30 余次版本迭代，逐版记录变更点与验收结果。</p>
+                        <div class="ab-ops-facts">
+                            <div><div class="n">50</div><div class="t">注册用户</div></div>
+                            <div><div class="n">30+</div><div class="t">版本迭代</div></div>
+                            <div><div class="n">1</div><div class="t">持续付费</div></div>
                         </div>
-                        <div class="note">
-                            <h4>开发构思</h4>
-                            <p>网页端自助平台与机器人代运维两条线并行，30 余次版本迭代，逐版记录变更点与验收结果。</p>
-                        </div>
-                        <div class="note">
-                            <h4>交付体系</h4>
-                            <p>合同、客户台账、交付确认单三件套，按「平台可访问 / 端在线 / 回复正常」三项验收。</p>
-                        </div>
-                        <div class="note">
-                            <h4>数据</h4>
-                            <div class="facts">
-                                <div class="fact"><div class="n">50</div><div class="t">注册用户（约 20 天）</div></div>
-                                <div class="fact"><div class="n">1</div><div class="t">持续付费</div></div>
-                                <div class="fact"><div class="n">30+</div><div class="t">版本迭代</div></div>
+                    </div>
+                    <div>
+                        <div class="ab-ops-list">
+                            <div class="row">
+                                <div class="k">交付三件套</div>
+                                <div class="v">合同、客户台账、交付确认单，每一次交付都有据可查。</div>
+                            </div>
+                            <div class="row">
+                                <div class="k">三项验收</div>
+                                <div class="v">平台可访问 / 端在线 / 回复正常，三项全过才算交付完成。</div>
+                            </div>
+                            <div class="row">
+                                <div class="k">运维方式</div>
+                                <div class="v">网页端自助配置为主，机器人端由我代为部署与维护，出问题按台账回溯。</div>
+                            </div>
+                            <div class="row">
+                                <div class="k">当前状态</div>
+                                <div class="v">小范围测试中，优先保证稳定与可追溯，再谈扩量。</div>
                             </div>
                         </div>
                     </div>
                 </div>
             </div>
         </section>
-        <section class="container">
+
+        <section class="ab-container">
             <div class="p-nav">
                 <a href="product-pindou.html"><span class="dir">←</span><span class="nm">拼豆匠</span></a>
                 <a href="product-doupinpin.html"><span class="nm">豆拼拼</span><span class="dir">→</span></a>

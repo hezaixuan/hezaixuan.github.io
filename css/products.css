@@ -220,8 +220,6 @@ html { scroll-behavior: smooth; }
 
 /* ---------- 详情页 Hero ---------- */
 .p-hero { background: var(--light-tan); padding: 40px 0 44px; }
-.p-back { display: inline-flex; align-items: center; gap: 8px; text-decoration: none; font-size: 12.5px; letter-spacing: 1px; color: var(--text-muted); transition: color .25s; }
-.p-back:hover { color: var(--forest-green); }
 .p-hero-row { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; flex-wrap: wrap; margin-top: 26px; }
 .p-title-wrap { display: flex; align-items: baseline; gap: 18px; }
 .p-no { font-family: var(--font-serif); font-size: 40px; color: var(--pale-green); line-height: 1; font-weight: 600; }
