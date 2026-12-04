@@ -285,7 +285,9 @@
             btn.innerHTML = '下载中...';
 
             function saveBlob(blob) {
-                var obj = URL.createObjectURL(blob);
+                // 强制二进制流类型，浏览器不会再用 PDF 阅读器打开
+                var bin = new Blob([blob], { type: 'application/octet-stream' });
+                var obj = URL.createObjectURL(bin);
                 var a = document.createElement('a');
                 a.href = obj;
                 a.download = name;

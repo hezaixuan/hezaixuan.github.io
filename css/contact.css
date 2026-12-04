@@ -20,58 +20,115 @@
 
 .flip-face {
     grid-area: 1 / 1;
+    position: relative;
+    overflow: hidden;
     backface-visibility: hidden;
     -webkit-backface-visibility: hidden;
-    background: linear-gradient(150deg, #46544a 0%, #232b26 55%, #3d4a41 100%);
-    color: #f5f2ec;
-    border-radius: 20px;
+    background: linear-gradient(140deg, #f2f3f4 0%, #d2d5d8 24%, #f7f8f9 48%, #c0c5c9 74%, #e9ebec 100%);
+    color: #23272b;
+    border: 1px solid rgba(255,255,255,.65);
+    border-radius: 24px;
     padding: 32px;
-    box-shadow: 0 18px 44px rgba(35,40,36,.28);
+    box-shadow: 0 24px 60px rgba(20,24,28,.22);
+}
+
+/* 金属光泽缓慢流动 */
+.flip-face::before {
+    content: '';
+    position: absolute;
+    inset: -60%;
+    background: linear-gradient(115deg, transparent 42%, rgba(255,255,255,.85) 50%, transparent 58%);
+    animation: metalSweep 6s ease-in-out infinite;
+    pointer-events: none;
+}
+.flip-face > * { position: relative; z-index: 1; }
+
+@keyframes metalSweep {
+    0%, 100% { transform: translateX(-22%); }
+    50% { transform: translateX(22%); }
 }
 
 /* 正面内容垂直居中，避免卡片被表单撑得太长 */
 .flip-front { display: flex; flex-direction: column; justify-content: center; }
 .flip-front .contact-info { width: 100%; }
-.flip-front .contact-intro { margin-bottom: 0; }
-.flip-front .section-title { margin-bottom: 16px; }
 
 .flip-back .form-group { margin-bottom: 14px; }
 .flip-back .form-group textarea { min-height: 110px; }
 
 .flip-back { transform: rotateY(180deg); }
 
-/* 深色卡片内的文字与控件统一 */
-.flip-face .section-title { color: #f5f2ec; }
-.flip-face .section-title::after { background: rgba(245,242,236,.45); }
-.flip-face .contact-intro,
-.flip-face .form-intro { color: rgba(245,242,236,.78); }
-.flip-face .contact-details h3 { color: #f5f2ec; }
-.flip-face .contact-details p { color: rgba(245,242,236,.78); }
-.flip-face .contact-icon { background: rgba(255,255,255,.12); color: #e6efe2; }
-.flip-face .id-card {
-    background: rgba(255,255,255,.05);
-    border: 1px solid rgba(255,255,255,.14);
-    box-shadow: none;
+/* 金属 ID 卡正面 */
+.metal-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 12px;
+    color: #3a4046;
+}
+.metal-verified { display: inline-flex; align-items: center; gap: 6px; }
+.metal-verified::before {
+    content: '✓';
+    width: 15px; height: 15px;
+    border: 1px solid #5a6168;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 10px;
+}
+.metal-active { display: inline-flex; align-items: center; gap: 6px; color: #2f7a3d; }
+.metal-active::before {
+    content: '';
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: #3d9b4f;
+}
+.metal-main { margin-top: 150px; }
+.metal-name {
+    font-family: 'Noto Serif SC', serif;
+    font-size: 30px;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+.metal-role { margin-top: 5px; font-size: 13px; color: #4a5158; }
+.metal-idlabel { margin-top: 26px; font-size: 10px; letter-spacing: 1px; color: #6a7178; }
+.metal-idnum { margin-top: 3px; font-size: 14px; letter-spacing: 2px; color: #2c3237; }
+.metal-chip {
+    position: absolute;
+    right: 32px;
+    bottom: 108px;
+    width: 34px; height: 34px;
+    border-radius: 10px;
+    border: 1px solid rgba(0,0,0,.25);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #3a4046;
+    font-size: 15px;
 }
 
+/* 背面表单在金属底上的可读性 */
+.flip-face .section-title { color: #23272b; }
+.flip-face .section-title::after { background: rgba(35,39,43,.3); }
+.flip-face .form-intro { color: #4a5158; }
 .flip-back .contact-form { background: transparent; padding: 0; box-shadow: none; }
 .flip-back #contact-form { background: transparent; padding: 0; box-shadow: none; border-radius: 0; }
-.flip-back .form-group label { color: rgba(245,242,236,.88); }
+.flip-back .form-group label { color: #3a4046; }
 .flip-back .form-group input,
 .flip-back .form-group textarea {
-    background: rgba(255,255,255,.08);
-    border: 1px solid rgba(255,255,255,.2);
-    color: #f5f2ec;
+    background: rgba(255,255,255,.55);
+    border: 1px solid rgba(0,0,0,.16);
+    color: #23272b;
 }
 .flip-back .form-group input:focus,
 .flip-back .form-group textarea:focus {
     outline: none;
-    border-color: rgba(255,255,255,.5);
-    background: rgba(255,255,255,.13);
+    border-color: rgba(0,0,0,.4);
+    background: rgba(255,255,255,.8);
 }
-.flip-back .submit-btn { background: #f5f2ec; color: #232b26; }
-.flip-back .submit-btn:hover { background: #fff; }
-#form-status { color: rgba(245,242,236,.9); }
+.flip-back .submit-btn { background: #23272b; color: #f4f5f6; }
+.flip-back .submit-btn:hover { background: #3a4046; }
+#form-status { color: #3a4046; }
 
 .flip-trigger {
     display: block;
@@ -79,22 +136,22 @@
     padding: 12px 28px;
     border-radius: 30px;
     border: none;
-    background: #f5f2ec;
-    color: #232b26;
+    background: #23272b;
+    color: #f4f5f6;
     font-size: 15px;
     cursor: pointer;
     transition: background .25s ease, transform .25s ease;
 }
 
-.flip-trigger:hover { background: #fff; transform: translateY(-2px); }
+.flip-trigger:hover { background: #3a4046; transform: translateY(-2px); }
 
 .flip-back-btn {
     background: transparent;
-    color: #f5f2ec;
-    border: 1px solid rgba(245,242,236,.5);
+    color: #23272b;
+    border: 1px solid rgba(35,39,43,.45);
 }
 
-.flip-back-btn:hover { background: rgba(255,255,255,.1); color: #fff; }
+.flip-back-btn:hover { background: rgba(255,255,255,.5); color: #23272b; }
 
 @media (max-width: 768px) {
     .flip-face { padding: 26px 20px; }

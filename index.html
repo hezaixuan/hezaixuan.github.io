@@ -3,7 +3,20 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>何仔轩作品集</title>
+    <title>何仔轩 - 个人作品集 | 景观设计 · 产品开发</title>
+    <meta name="description" content="何仔轩的个人作品集网站。浙江农林大学环境艺术设计本科，景观设计省赛一等奖，独立开发拼豆匠、All Blue、豆拼拼三款产品，涵盖设计表达、产品开发与动手实践。">
+    <meta name="keywords" content="何仔轩,何仔轩作品集,环境艺术设计,景观设计,拼豆匠,All Blue,豆拼拼,产品设计">
+    <meta name="author" content="何仔轩">
+    <meta name="robots" content="index,follow">
+    <link rel="canonical" href="https://hezaixuan.github.io/">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="何仔轩 - 个人作品集">
+    <meta property="og:description" content="景观设计 × 产品开发：拼豆匠、All Blue、豆拼拼与景观设计作品。">
+    <meta property="og:url" content="https://hezaixuan.github.io/">
+    <meta property="og:image" content="https://hezaixuan.github.io/images/hero-bg.jpg">
+    <script type="application/ld+json">
+    {"@context":"https://schema.org","@type":"Person","name":"何仔轩","url":"https://hezaixuan.github.io/","email":"2320959224@qq.com","telephone":"13506725461","alumniOf":"浙江农林大学","jobTitle":"设计表达 / 产品开发"}
+    </script>
     <link rel="stylesheet" href="css/style.css">
     <link rel="stylesheet" href="css/products.css">
     <link rel="stylesheet" href="css/all.min.css">
@@ -168,6 +181,12 @@
         var word = document.getElementById('il-word');
         var start = Date.now();
         var fired = false;
+        // 从详情页返回作品集：跳过开场动画，直接展开卡片
+        if (location.hash === '#works') {
+            loader.style.display = 'none';
+            document.body.classList.add('loaded');
+            return;
+        }
 
         // Depth Text：文字随鼠标轻微视差
         if (word && window.matchMedia('(pointer: fine)').matches) {
@@ -198,6 +217,11 @@
         var cards   = works.querySelectorAll('.sh-card');
         var T_EXIT  = 480;
         var STAGGER = 110;
+
+        // 从详情页带 #works 返回时，自动展开作品卡片区
+        if (location.hash === '#works') {
+            setTimeout(function(){ cta.click(); }, 60);
+        }
 
         function goB(){
             if (works.classList.contains('on')) return;
