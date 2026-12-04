@@ -15,10 +15,10 @@ document.addEventListener('DOMContentLoaded', function() {
             const py = (e.clientY - r.top) / r.height;
             frontFace.style.setProperty('--mx', (px * 100) + '%');
             frontFace.style.setProperty('--my', (py * 100) + '%');
-            frontFace.style.transform = 'perspective(1100px) rotateX(' + ((py - .5) * -9) + 'deg) rotateY(' + ((px - .5) * 11) + 'deg)';
+            metalCard.style.transform = 'perspective(1100px) rotateX(' + ((py - .5) * -7) + 'deg) rotateY(' + ((px - .5) * 9) + 'deg)';
         });
         metalCard.addEventListener('mouseleave', function() {
-            frontFace.style.transform = '';
+            metalCard.style.transform = '';
         });
     }
 
@@ -26,7 +26,10 @@ document.addEventListener('DOMContentLoaded', function() {
     const flipCard = document.getElementById('flip-card');
     const toForm = document.getElementById('to-form');
     const toInfo = document.getElementById('to-info');
-    if (flipCard && toForm) toForm.addEventListener('click', function() { flipCard.classList.add('flipped'); });
+    if (flipCard && toForm) toForm.addEventListener('click', function() {
+        flipCard.style.transform = '';
+        flipCard.classList.add('flipped');
+    });
     if (flipCard && toInfo) toInfo.addEventListener('click', function() { flipCard.classList.remove('flipped'); });
 
     if (!contactForm) return;
