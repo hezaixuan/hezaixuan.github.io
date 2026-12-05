@@ -81,28 +81,6 @@
 }
 .flip-card.flipped:hover .flip-back::after { opacity: 1; }
 
-/* 背面右上角的关闭按钮：不用滚到底也能翻回正面 */
-.flip-back .flip-close {
-    position: absolute;
-    top: 18px;
-    right: 18px;
-    z-index: 3;
-    width: 34px;
-    height: 34px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    border-radius: 50%;
-    border: 1px solid rgba(35, 39, 43, .22);
-    background: rgba(255, 255, 255, .55);
-    color: #23272b;
-    font-size: 19px;
-    line-height: 1;
-    cursor: pointer;
-    transition: background .22s ease, color .22s ease;
-}
-.flip-back .flip-close:hover { background: #23272b; color: #f4f5f6; }
-
 /* 金属 ID 卡正面 */
 .metal-top {
     display: flex;

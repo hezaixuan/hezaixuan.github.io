@@ -42,8 +42,19 @@
                         </div>
                         <div class="ab-badge">小范围测试阶段 · 已上线运行</div>
                     </div>
-                    <div class="ab-phone">
-                        <img src="assets/ab-chat-blue.jpg" alt="All Blue 对话界面：长期记忆与上下文">
+                    <div class="ab-presence" aria-hidden="true">
+                        <span class="ab-orbit o1"></span>
+                        <span class="ab-orbit o2"></span>
+                        <span class="ab-orbit o3"></span>
+                        <div class="ab-core">
+                            <span class="pulse"></span>
+                            <b>TA</b>
+                            <small>在线 · 记得你</small>
+                        </div>
+                        <span class="ab-node nd1"><i>01</i>语气<em>TONE</em></span>
+                        <span class="ab-node nd2"><i>02</i>情绪<em>MOOD</em></span>
+                        <span class="ab-node nd3"><i>03</i>声音<em>VOICE</em></span>
+                        <span class="ab-node nd4"><i>04</i>记忆<em>MEMORY</em></span>
                     </div>
                 </div>
 
@@ -74,58 +85,55 @@
         <!-- 五个片段 -->
         <section class="ab-sec">
             <div class="ab-container">
-                <div class="ab-kicker">01 — 五个片段</div>
-                <h2>先承认这五件事，<br>再谈陪伴。</h2>
-                <p class="ab-sub">All Blue 的功能介绍片，每一条都从一个真实的抱怨开始。点开可以直接播放。</p>
-
-                <div class="ab-films">
-                    <figure class="ab-film">
-                        <video src="assets/allblue/01-reply.mp4" poster="assets/ab-video-01-reply.jpg" controls preload="none" playsinline></video>
-                        <figcaption>
-                            <div class="fn">01 / REPLY</div>
-                            <h3>更真实的回复</h3>
-                            <p>秒回不等于在说话。先接住语气和上下文，再给回应，而不是把同一句模板翻来覆去。</p>
-                        </figcaption>
-                    </figure>
-                    <figure class="ab-film">
-                        <video src="assets/allblue/02-emotion.mp4" poster="assets/ab-video-02-emotion.jpg" controls preload="none" playsinline></video>
-                        <figcaption>
-                            <div class="fn">02 / EMOTION</div>
-                            <h3>TA 有自己的情绪</h3>
-                            <p>心情不是开关。同一句话，在不同状态下有不同的反应，而不是永远「我理解你」。</p>
-                        </figcaption>
-                    </figure>
-                    <figure class="ab-film">
-                        <video src="assets/allblue/03-voice.mp4" poster="assets/ab-video-03-voice.jpg" controls preload="none" playsinline></video>
-                        <figcaption>
-                            <div class="fn">03 / VOICE</div>
-                            <h3>会说话的声音</h3>
-                            <p>音色、语速、语气都可调。开口不再是同一个电子音，听起来像一个人。</p>
-                        </figcaption>
-                    </figure>
-                    <figure class="ab-film">
-                        <video src="assets/allblue/04-cohabit.mp4" poster="assets/ab-video-04-cohabit.jpg" controls preload="none" playsinline></video>
-                        <figcaption>
-                            <div class="fn">04 / CO-HABIT</div>
-                            <h3>共养体系</h3>
-                            <p>群聊里共用一只 TA，今日用量当天可查。谁在聊、花掉多少，都看得见。</p>
-                        </figcaption>
-                    </figure>
-                    <figure class="ab-film">
-                        <video src="assets/allblue/05-dream.mp4" poster="assets/ab-video-05-dream.jpg" controls preload="none" playsinline></video>
-                        <figcaption>
-                            <div class="fn">05 / DREAM</div>
-                            <h3>TA 会做梦</h3>
-                            <p>关掉窗口之后，TA 也有自己的时间线。下次打开，不是回到原地，而是接着往下走。</p>
-                        </figcaption>
-                    </figure>
-                    <article class="ab-film ab-film-quote">
-                        <figcaption>
+                <div class="ab-chapters">
+                    <aside class="ab-chapters-aside">
+                        <div class="ab-kicker">01 — 五个片段</div>
+                        <h2>先承认这五件事，<br>再谈陪伴。</h2>
+                        <p class="ab-sub">不用打开别的窗口，这一页就是功能本身。五条，每一条都从一个真实的抱怨开始。</p>
+                        <div class="ab-note">
                             <div class="fn">NOTE</div>
-                            <h3>「先让它像个人，<br>再让它有用。」</h3>
-                            <p>功能顺序也是这么排的：先把语气、情绪和声音做对，再谈能力和额度。</p>
-                        </figcaption>
-                    </article>
+                            <p>「先让它像个人，<br>再让它有用。」</p>
+                            <small>功能顺序也是这么排的：先把语气、情绪和声音做对，再谈能力和额度。</small>
+                        </div>
+                    </aside>
+
+                    <ol class="ab-chapter-list">
+                        <li>
+                            <span class="ch-no">01</span>
+                            <div>
+                                <div class="ch-top"><h3>更真实的回复</h3><span class="ch-en">REPLY</span></div>
+                                <p>秒回不等于在说话。先接住语气和上下文，再给回应，而不是把同一句模板翻来覆去。</p>
+                            </div>
+                        </li>
+                        <li>
+                            <span class="ch-no">02</span>
+                            <div>
+                                <div class="ch-top"><h3>TA 有自己的情绪</h3><span class="ch-en">EMOTION</span></div>
+                                <p>心情不是开关。同一句话，在不同状态下有不同的反应，而不是永远「我理解你」。</p>
+                            </div>
+                        </li>
+                        <li>
+                            <span class="ch-no">03</span>
+                            <div>
+                                <div class="ch-top"><h3>会说话的声音</h3><span class="ch-en">VOICE</span></div>
+                                <p>音色、语速、语气都可调。开口不再是同一个电子音，听起来像一个人。</p>
+                            </div>
+                        </li>
+                        <li>
+                            <span class="ch-no">04</span>
+                            <div>
+                                <div class="ch-top"><h3>共养体系</h3><span class="ch-en">CO-HABIT</span></div>
+                                <p>群聊里共用一只 TA，今日用量当天可查。谁在聊、花掉多少，都看得见。</p>
+                            </div>
+                        </li>
+                        <li>
+                            <span class="ch-no">05</span>
+                            <div>
+                                <div class="ch-top"><h3>TA 会做梦</h3><span class="ch-en">DREAM</span></div>
+                                <p>关掉窗口之后，TA 也有自己的时间线。下次打开，不是回到原地，而是接着往下走。</p>
+                            </div>
+                        </li>
+                    </ol>
                 </div>
             </div>
         </section>
@@ -133,38 +141,26 @@
         <!-- 上手三步 -->
         <section class="ab-sec">
             <div class="ab-container">
-                <div class="ab-steps">
-                    <div>
-                        <div class="ab-kicker">02 — 上手</div>
-                        <h2>把「搭环境」<br>这件事，直接从流程里删掉。</h2>
-                        <ol class="ab-step-list">
-                            <li>
-                                <span class="n">01</span>
-                                <div>
-                                    <h3>起个名字</h3>
-                                    <p>TA 叫什么，你说了算。名字会出现在聊天、设置和每一处称呼里。</p>
-                                </div>
-                            </li>
-                            <li>
-                                <span class="n">02</span>
-                                <div>
-                                    <h3>写下设定</h3>
-                                    <p>性格、说话方式、你在意的事。设定写得越具体，越不像一个通用客服。</p>
-                                </div>
-                            </li>
-                            <li>
-                                <span class="n">03</span>
-                                <div>
-                                    <h3>填一个密钥</h3>
-                                    <p>DeepSeek、硅基流动等 11 家模型任选，填完即可开始，不需要命令行。</p>
-                                </div>
-                            </li>
-                        </ol>
-                    </div>
-                    <figure class="ab-shot">
-                        <img class="zoomable" src="assets/ab-video-promo.jpg" alt="All Blue 三步创建流程：起个名字、写下设定、填一个密钥">
-                    </figure>
-                </div>
+                <div class="ab-kicker">02 — 上手</div>
+                <h2>把「搭环境」<br>这件事，直接从流程里删掉。</h2>
+                <ol class="ab-step-band">
+                    <li>
+                        <span class="n">01</span>
+                        <h3>起个名字</h3>
+                        <p>TA 叫什么，你说了算。名字会出现在聊天、设置和每一处称呼里。</p>
+                    </li>
+                    <li>
+                        <span class="n">02</span>
+                        <h3>写下设定</h3>
+                        <p>性格、说话方式、你在意的事。设定写得越具体，越不像一个通用客服。</p>
+                    </li>
+                    <li>
+                        <span class="n">03</span>
+                        <h3>填一个密钥</h3>
+                        <p>DeepSeek、硅基流动等 11 家模型任选，填完即可开始，不需要命令行。</p>
+                    </li>
+                </ol>
+                <p class="ab-step-foot">无需安装客户端 · 无需懂代码 · 填完即用</p>
             </div>
         </section>
 

@@ -24,7 +24,6 @@ document.addEventListener('DOMContentLoaded', function() {
     const flipCard = document.getElementById('flip-card');
     const toForm = document.getElementById('to-form');
     const toInfo = document.getElementById('to-info');
-    const toInfoTop = document.getElementById('to-info-top');
 
     // 翻面动画：只补一个临时类，动画结束时移除
     let turnTimer = null;
@@ -38,14 +37,10 @@ document.addEventListener('DOMContentLoaded', function() {
         turn();
         flipCard.classList.add('flipped');
     });
-    if (flipCard) {
-        [toInfo, toInfoTop].forEach(function(btn) {
-            if (btn) btn.addEventListener('click', function() {
-                turn();
-                flipCard.classList.remove('flipped');
-            });
-        });
-    }
+    if (flipCard && toInfo) toInfo.addEventListener('click', function() {
+        turn();
+        flipCard.classList.remove('flipped');
+    });
 
     if (!contactForm) return;
 
